@@ -13,8 +13,7 @@
 /* 2. Accessible High-Contrast Focus-Visible Rings */
 .btn:focus-visible,
 .header-actions a:focus-visible,
-.footer-links a:focus-visible,
-#btn-open-license-modal:focus-visible {
+.footer-links a:focus-visible {
   outline: 2px solid #FFDF70;
   outline-offset: 2px;
   box-shadow: 0 0 0 2px #07090E, 0 0 16px rgba(255, 223, 112, 0.45);
@@ -105,14 +104,6 @@
 
 .modal-close:active {
   transform: scale(0.96);
-}
-
-#btn-open-license-modal {
-  transition: color 140ms ease;
-}
-
-#btn-open-license-modal:hover {
-  color: #FFDF70 !important;
 }
 
 .footer-links a,
