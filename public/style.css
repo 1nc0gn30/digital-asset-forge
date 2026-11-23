@@ -282,7 +282,7 @@ html, body {
 /* Bento Grid */
 .bento-cockpit {
   display: grid;
-  grid-template-columns: 1fr 1.6fr;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.85fr);
   gap: 24px;
   margin-bottom: 32px;
 }
@@ -293,6 +293,7 @@ html, body {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 28px;
+  min-width: 0;
 }
 
 .panel-header {
@@ -399,8 +400,8 @@ html, body {
 
 .manifest-table th {
   text-align: left;
-  padding: 10px 12px;
-  font-size: 0.75rem;
+  padding: 10px 8px;
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-dim);
@@ -408,14 +409,14 @@ html, body {
 }
 
 .manifest-table td {
-  padding: 12px;
+  padding: 10px 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
   color: var(--text-main);
 }
 
 .manifest-table .filename-cell {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   color: #93C5FD;
 }
 
@@ -738,7 +739,7 @@ html, body {
 
 @media (max-width: 960px) {
   .bento-cockpit {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .banner-right {
     align-items: flex-start;
@@ -769,10 +770,26 @@ html, body {
   .banner-title {
     font-size: 1.25rem;
   }
+  .hero-section {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .hero-overlay-content {
+    position: static;
+    max-width: 100%;
+    padding: 20px 18px 4px;
+    pointer-events: auto;
+  }
   .hero-canvas-container {
-    height: 240px;
+    height: 210px;
   }
   .hero-headline {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
+  }
+  .control-panel, .results-panel, .output-section {
+    padding: 18px;
+  }
+  .faq-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -27,7 +27,7 @@
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
     width = canvas.width = rect.width;
-    height = canvas.height = Math.max(280, rect.height || 360);
+    height = canvas.height = Math.max(180, rect.height || 300);
   }
 
   for (let i = 0; i < PARTICLE_COUNT; i++) {
@@ -45,7 +45,7 @@
     ctx.clearRect(0, 0, width, height);
 
     const time = performance.now() * 0.001;
-    const centerX = width * 0.65; // Place toward right side so overlay text has breathing room
+    const centerX = width < 600 ? width * 0.5 : width * 0.65; // Center on mobile; right side on desktop
     const centerY = height * 0.5;
     const baseH = Math.min(height * 0.75, 240);
 
