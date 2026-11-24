@@ -178,12 +178,8 @@
 
   // Interceptors
   function handleCopyAction() {
-    if (!isProActive()) {
-      openModal("Copy Manifest");
-      return;
-    }
     if (!codePreview) return;
-    if (navigator.clipboard) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(codePreview.textContent).then(() => {
         showToast("✅ Art Pack Manifest & Etsy SEO JSON copied to clipboard!");
       }).catch(() => {
@@ -195,10 +191,6 @@
   }
 
   function handleDownloadAction() {
-    if (!isProActive()) {
-      openModal("Download Manifest");
-      return;
-    }
     if (!codePreview) return;
     const blob = new Blob([codePreview.textContent], { type: "application/json" });
     const url = URL.createObjectURL(blob);
