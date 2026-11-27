@@ -1,33 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital Asset Forge — 300 DPI Wall Art Pack Generator (Etsy & Shopify 98% Margin)</title>
-  <meta name="description" content="Generate high-resolution 300 DPI multi-ratio digital art packs (2:3, 3:4, 4:5, 11:14, ISO) for Etsy and Shopify digital downloads. Includes customer printing guides and 20MB multi-zip distribution.">
+  <title>Digital Asset Forge v2.6.0 — 300 DPI Wall Art Pack Generator</title>
+  <meta name="description" content="Generate 300 DPI multi-ratio wall art packs (2:3, 3:4, 4:5, 11:14, ISO), downloadable ZIP bundles under Etsy's 20MB limit, buyer printing guides, and 13-tag Etsy SEO copy locally in your browser.">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon.png">
   <link rel="apple-touch-icon" href="/assets/icon.png">
   <link rel="canonical" href="https://digital-asset-forge.nullai.tech/">
 
   <!-- Social & OpenGraph Meta Tags -->
-  <meta property="og:title" content="Digital Asset Forge — 300 DPI Wall Art Pack Generator">
-  <meta property="og:description" content="Instant multi-ratio digital download pack generator for Etsy & Shopify sellers with 98% profit margins.">
+  <meta property="og:title" content="Digital Asset Forge v2.6.0 — 300 DPI Wall Art Pack Generator">
+  <meta property="og:description" content="5-ratio 300 DPI wall art synthesizer, Etsy <=20MB ZIP packer, buyer printing guide builder, and 13-tag Etsy SEO copywriter.">
   <meta property="og:url" content="https://digital-asset-forge.nullai.tech/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://digital-asset-forge.nullai.tech/assets/banner.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="Digital Asset Forge — Multi-Ratio Wall Art Generator">
-  <meta name="twitter:description" content="Automate 2:3, 3:4, 4:5, 11:14, and ISO 300 DPI packs, printing guides, and Etsy 20MB zip splitting.">
+  <meta name="twitter:title" content="Digital Asset Forge v2.6.0 — Multi-Ratio Wall Art Pack Generator">
+  <meta name="twitter:description" content="Automate 2:3, 3:4, 4:5, 11:14, and ISO 300 DPI packs, printing guides, and Etsy <=20MB ZIP bundles.">
   <meta name="twitter:image" content="https://digital-asset-forge.nullai.tech/assets/banner.png">
 
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var qTheme = params.get("theme");
+      var saved = null;
+      try { saved = localStorage.getItem("daf_theme"); } catch (e) {}
+      var prefLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      var theme = (qTheme === "light" || qTheme === "dark") ? qTheme : (saved === "light" || saved === "dark" ? saved : (prefLight ? "light" : "dark"));
+      document.documentElement.setAttribute("data-theme", theme);
+      if (params.get("embed") === "1") {
+        document.documentElement.classList.add("is-embedded-root");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/wave.css">
-  <link rel="stylesheet" href="/wave-states.css">
-  <!-- Schema.org JSON-LD Graph for Googlebot & Perplexity AI Discovery -->
+
+  <!-- Schema.org JSON-LD Graph -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,48 +47,54 @@
       {
         "@type": ["WebApplication", "SoftwareApplication"],
         "name": "Digital Asset Forge",
+        "softwareVersion": "2.6.0",
         "url": "https://digital-asset-forge.nullai.tech/",
         "applicationCategory": "DesignApplication",
-        "operatingSystem": "All",
+        "operatingSystem": "Web, Linux, macOS, Windows, ZothOS",
         "creator": {
+          "@type": "Organization",
+          "name": "Neal Frazier Tech",
+          "url": "https://nullai.tech"
+        },
+        "author": {
           "@type": "Person",
           "name": "Neal Frazier (@1nc0gn30)",
-          "url": "https://nullai.tech"
+          "url": "https://github.com/1nc0gn30"
         },
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock",
-          "url": "https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X"
+          "url": "https://digital-asset-forge.nullai.tech/"
         },
-        "description": "High-Res 300 DPI multi-ratio wall art pack generator for Etsy & Shopify sellers. Formats 2:3, 3:4, 4:5, 11:14, and ISO paper packs with customer printing guides and 20MB multi-zip packaging."
+        "description": "High-Res 300 DPI multi-ratio wall art pack generator for Etsy & Shopify sellers. Formats 2:3, 3:4, 4:5, 11:14, and ISO paper packs with buyer printing guides, 13-tag SEO copy, DPI audit, and <=20MB ZIP bundles."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What ratios does Digital Asset Forge generate?",
+            "name": "What print aspect ratios does Digital Asset Forge generate?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Digital Asset Forge formats master files for all 5 industry-standard ratio families: 2:3 (up to 24x36\"), 3:4 (up to 18x24\"), 4:5 (up to 16x20\"), 11:14 (statement prints), and International ISO Paper (A1 to A5)."
+              "text": "Digital Asset Forge calculates 300 DPI dimensions and exports framed PNGs for all 5 standard ratio families: 2:3 (up to 24x36\"), 3:4 (up to 18x24\"), 4:5 (up to 16x20\"), 11:14 (statement prints), and International ISO Paper (A1 to A5)."
             }
           },
           {
             "@type": "Question",
-            "name": "How does this solve Etsy's 20MB upload limit?",
+            "name": "How does Digital Asset Forge handle Etsy's 20MB upload limit?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ultra-high-resolution 300 DPI master files often exceed Etsy's 20MB file limit. Digital Asset Forge automatically calculates file sizes and organizes your assets into optimized multi-part ZIP bundles that guarantee 100% compliance with Etsy's 5-file and 20MB constraints."
+              "text": "It bin-packs the 5 high-resolution ratio files and buyer printing guide using a greedy 18.0 MB per-archive cap into 2 Etsy-compliant ZIP archives (36.1 MB combined), and builds a real downloadable ZIP bundle containing manifest.json, PRINTING_GUIDE.md, and etsy_listing.json."
             }
           },
           {
             "@type": "Question",
-            "name": "Is Digital Asset Forge free and open access, and how can I support it?",
+            "name": "Is Digital Asset Forge free and open access with zero cloud uploads?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Digital Asset Forge is 100% free and open-access software with zero paywalls, granting unlimited commercial rights to generate digital packs, export manifests, and use Antigravity MCP tools. Optional community support is available via Buy Us a Coffee on Stripe (https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X) and Solana Tip (GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK)."
+              "text": "Yes. Digital Asset Forge is 100% free and open access with zero paywalls and zero external uploads. All canvas framing, DPI auditing, ZIP packaging, and 6 MCP tools run locally on 127.0.0.1:8118 or directly in your browser."
             }
           }
         ]
@@ -84,70 +102,101 @@
     ]
   }
   </script>
-
 </head>
 <body>
+  <div id="zoth-coffee-support-bar" class="support-bar">
+    <span class="support-label">100% FREE &amp; OPEN ACCESS · ZERO PAYWALLS</span>
+    <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" class="support-pill-coffee">☕ Buy Us a Coffee</a>
+    <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" class="support-pill-solana" title="GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK">◎ Solana Tip</a>
+  </div>
 
-<div id="zoth-coffee-support-bar" style="background: linear-gradient(90deg, rgba(16,185,129,0.12), rgba(212,175,55,0.14)); border-bottom: 1px solid rgba(212,175,55,0.35); padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; z-index: 9999;">
-  <span style="color: #10B981; font-weight: 800;">✦ 100% FREE &amp; OPEN ACCESS · ZERO PAYWALLS</span>
-  <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="background: #D4AF37; color: #08080B; padding: 4px 12px; border-radius: 6px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">☕ Buy Us a Coffee (Stripe)</a>
-  <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" style="background: #047857; color: #FFFFFF; padding: 4px 12px; border-radius: 6px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">◎ Solana Tip</a>
-</div>
-
-  <div class="ambient-glow"></div>
-
-  <!-- Header -->
   <header class="app-header">
     <div class="header-container">
       <div class="brand-group">
-        <img src="assets/icon.png" alt="Digital Asset Forge Logo" width="32" height="32" class="brand-logo">
+        <img src="/assets/icon.png" alt="Digital Asset Forge Logo" width="32" height="32" class="brand-logo">
         <span class="brand-title">Digital Asset Forge</span>
-        <span class="brand-version" style="background: rgba(255,255,255,0.06); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; border: 1px solid rgba(255,255,255,0.1); color: var(--gold, #D4AF37);">v2.5 SOVEREIGN</span>
-        <span id="licenseBadge" class="brand-badge badge-open" style="background: rgba(16, 185, 129, 0.2); color: #10B981; border-color: #10B981;">✦ 100% OPEN ACCESS</span>
+        <span class="brand-version">v2.6.0</span>
+        <span id="licenseBadge" class="brand-badge badge-open">100% OPEN ACCESS</span>
+        <span id="daemonBadge" class="brand-badge badge-daemon">PROBING :8118...</span>
       </div>
       <div class="header-actions">
-        <a href="#workspace" class="btn btn-secondary btn-sm">Workspace</a>
-        <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener" class="btn btn-primary btn-sm">☕ Buy Us a Coffee</a>
+        <button id="btn-theme-toggle" type="button" class="btn btn-secondary" aria-label="Toggle Light and Dark Theme">Light Mode</button>
+        <button id="btn-quickstart" type="button" class="btn btn-secondary">Quickstart</button>
+        <button id="btn-export-zip-top" type="button" class="btn btn-primary">Download .zip Pack</button>
       </div>
     </div>
   </header>
 
   <div class="app-container">
-
-    <!-- Kinetic Hero Section ("The Sovereign Tessellation Matrix") -->
-    <section class="hero-section">
-      <div class="hero-canvas-container">
-        <canvas id="hero-canvas"></canvas>
-      </div>
-      <div class="hero-overlay-content">
+    <section class="hero-section" aria-label="Digital Asset Forge Overview">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">300 DPI MULTI-RATIO WALL-ART WORKSTATION · LOCAL :8118</div>
         <h1 class="hero-headline">300 DPI Wall Art Pack Generator</h1>
-        <p class="hero-tagline">Automated 2:3, 3:4, 4:5, 11:14 & ISO framing geometries for Etsy sellers.</p>
+        <p class="hero-tagline">Frame local artwork across 2:3, 3:4, 4:5, 11:14 &amp; ISO A-Series ratios, export high-res PNGs, bin-pack &le;20 MB Etsy ZIP bundles, audit source DPI, and build 13-tag SEO copy with zero cloud uploads.</p>
+        <div class="hero-pills">
+          <span class="hero-pill">5 Print Ratios @ 300 DPI</span>
+          <span class="hero-pill">&le;20 MB Etsy ZIP Packer</span>
+          <span class="hero-pill">13-Tag SEO &amp; Margin Math</span>
+          <span class="hero-pill">6 Stdio MCP Tools</span>
+        </div>
+      </div>
+      <div class="hero-canvas-container">
+        <canvas id="hero-canvas" aria-label="Nested 5-ratio print frame diagram"></canvas>
       </div>
     </section>
 
-    <!-- Bento Cockpit Workspace -->
     <main id="workspace" class="bento-cockpit">
-      <!-- Left Panel: Artwork Metadata & Pricing -->
-      <section class="control-panel">
+      <!-- Left Panel: Artwork Controls, Upload & Pack Specs -->
+      <section class="panel-card" aria-labelledby="specs-heading">
         <div class="panel-header">
-          <h2 class="panel-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-            Artwork Project Specs
-          </h2>
+          <h2 id="specs-heading" class="panel-title">Artwork Specs &amp; Framing</h2>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="artwork-file-input">Local Artwork Upload (PNG / JPG / WebP)</label>
+          <div class="file-upload-row">
+            <input type="file" id="artwork-file-input" class="sr-only-input" accept="image/png,image/jpeg,image/webp">
+            <label for="artwork-file-input" class="btn btn-primary" role="button" tabindex="0" id="upload-trigger-label">Upload Local Artwork</label>
+            <button type="button" id="btn-clear-upload" class="btn btn-secondary">Use Preset</button>
+          </div>
+          <div id="upload-meta-note" class="margin-sub" style="margin-top:6px;">Active source: Procedural Fine-Art Preset (Terracotta Arch)</div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Procedural Fine-Art Starters</span>
+          <div class="preset-row" id="preset-buttons">
+            <button type="button" class="btn-chip is-active" data-preset="terracotta">Terracotta Arch</button>
+            <button type="button" class="btn-chip" data-preset="horizon">Sumi-e Horizon</button>
+            <button type="button" class="btn-chip" data-preset="botanical">Botanical Gold</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Framing Mode</span>
+          <div class="preset-row" id="fit-mode-buttons">
+            <button type="button" class="btn-chip is-active" data-fit="crop">Crop-to-Fill (Full Bleed)</button>
+            <button type="button" class="btn-chip" data-fit="mat">Fit with Mat Border</button>
+          </div>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="artwork-title-input">Artwork Title</label>
-          <input type="text" id="artwork-title-input" class="input-control" value="Celestial Obsidian Horizon" placeholder="e.g. Celestial Obsidian Horizon">
+          <input type="text" id="artwork-title-input" class="input-control" value="Celestial Obsidian Horizon" maxlength="200">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="artist-name-input">Artist / Shop Brand</label>
+            <input type="text" id="artist-name-input" class="input-control" value="1nc0gn30" maxlength="120">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="price-input">Retail Price (USD)</label>
+            <input type="number" id="price-input" class="input-control" value="6.99" step="0.01" min="0.50" max="5000">
+          </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="artist-name-input">Artist / Shop Brand</label>
-          <input type="text" id="artist-name-input" class="input-control" value="1nc0gn30" placeholder="e.g. 1nc0gn30">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="niche-select">Art Niche / Category</label>
+          <label class="form-label" for="niche-select">Art Niche / Etsy Category</label>
           <select id="niche-select" class="select-control">
             <option value="abstract">Abstract Modern / Minimalist</option>
             <option value="geometric">Geometric / Bauhaus / Mid-Century</option>
@@ -156,45 +205,47 @@
           </select>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" for="price-input">Retail Price (USD)</label>
-          <input type="number" id="price-input" class="input-control" value="6.99" step="0.50" min="1.00">
-        </div>
-
-        <!-- Profit Margin Gauge Card -->
-        <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-md); padding: 16px; margin-top: 10px;">
-          <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-dim); letter-spacing: 0.04em;">Net Profit Per Sale</div>
-          <div id="stat-net-margin" style="font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; color: #34D399; margin-top: 4px;">$5.88 (84%)</div>
-          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">100% digital fulfillment • Zero cost of goods sold</div>
+        <div class="margin-card">
+          <div class="margin-eyebrow">Etsy Net Profit Per Sale</div>
+          <div id="stat-net-margin" class="margin-value">$5.88 (84.1%)</div>
+          <div class="margin-sub">Digital download fulfillment · $0 COGS · $0 shipping</div>
         </div>
       </section>
 
-      <!-- Right Panel: Pack Manifest Table & Etsy ZIP Planner -->
-      <section class="results-panel">
+      <!-- Right Panel: Live 5-Ratio Canvas + Pack Manifest Table -->
+      <section class="panel-card" aria-labelledby="manifest-heading">
         <div class="panel-header">
-          <h2 class="panel-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
-            5-Ratio Digital Pack Manifest
-          </h2>
+          <h2 id="manifest-heading" class="panel-title">5-Ratio Studio Preview &amp; Pack Manifest</h2>
+          <button type="button" id="btn-download-png" class="btn btn-primary">Download 2:3 PNG</button>
         </div>
 
-        <!-- Summary Metrics -->
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px;">
-          <div style="background: var(--bg-card); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); text-align: center;">
-            <div style="font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase;">Total Included</div>
-            <div id="stat-total-files" style="font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 700; color: #FFFFFF;">6 Files</div>
+        <div class="ratio-selector-row" id="ratio-selector-buttons" aria-label="Select Aspect Ratio">
+          <button type="button" class="btn-chip is-active" data-ratio="2x3">2:3 (24x36")</button>
+          <button type="button" class="btn-chip" data-ratio="3x4">3:4 (18x24")</button>
+          <button type="button" class="btn-chip" data-ratio="4x5">4:5 (16x20")</button>
+          <button type="button" class="btn-chip" data-ratio="11x14">11:14 (11x14")</button>
+          <button type="button" class="btn-chip" data-ratio="iso">ISO (A1-A5)</button>
+        </div>
+
+        <div class="studio-canvas-wrap">
+          <canvas id="artwork-preview-canvas" aria-label="Interactive 5-ratio artwork preview canvas"></canvas>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <div class="metric-label">Total Included</div>
+            <div id="stat-total-files" class="metric-value">6 Files</div>
           </div>
-          <div style="background: var(--bg-card); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); text-align: center;">
-            <div style="font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase;">Pack Size</div>
-            <div id="stat-total-size" style="font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 700; color: #38BDF8;">36.1 MB</div>
+          <div class="metric-tile">
+            <div class="metric-label">Pack Weight</div>
+            <div id="stat-total-size" class="metric-value is-sky">36.1 MB</div>
           </div>
-          <div style="background: var(--bg-card); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); text-align: center;">
-            <div style="font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase;">Etsy ZIP Plan</div>
-            <div id="stat-zip-count" style="font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 700; color: #34D399;">2 ZIPs (Fits 20MB)</div>
+          <div class="metric-tile">
+            <div class="metric-label">Etsy ZIP Plan</div>
+            <div id="stat-zip-count" class="metric-value is-emerald">2 ZIPs · PASS</div>
           </div>
         </div>
 
-        <!-- Manifest Table -->
         <div class="manifest-table-wrapper">
           <table class="manifest-table">
             <thead>
@@ -202,97 +253,121 @@
                 <th>Ratio</th>
                 <th>Target Filename</th>
                 <th>Max Print</th>
-                <th>Resolution</th>
+                <th>300 DPI</th>
                 <th>Est. Size</th>
               </tr>
             </thead>
-            <tbody id="manifest-table-body">
-              <!-- Dynamically populated by app.js -->
-            </tbody>
+            <tbody id="manifest-table-body"></tbody>
           </table>
         </div>
       </section>
     </main>
 
-    <!-- Exportable Manifest Output Section -->
-    <section class="output-section">
-      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
-        <h2 class="panel-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          Exportable Packaging Manifest & Etsy SEO Schema
-        </h2>
-        <div style="display: flex; gap: 8px;">
-          <button id="btn-copy-manifest" class="btn btn-secondary btn-sm">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-            Copy Manifest
-          </button>
-          <button id="btn-download-manifest" class="btn btn-secondary btn-sm">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-            Download JSON
-          </button>
+    <!-- Tabbed Exports: Manifest JSON / Printing Guide / Etsy 13-Tag SEO / 300 DPI Auditor -->
+    <section class="output-section" aria-labelledby="output-heading">
+      <div class="output-header">
+        <h2 id="output-heading" class="panel-title">Pack Deliverables, Etsy SEO &amp; 300 DPI Auditor</h2>
+        <div class="output-actions">
+          <button type="button" id="btn-copy-active" class="btn btn-secondary">Copy Active</button>
+          <button type="button" id="btn-download-manifest" class="btn btn-secondary">Download JSON</button>
+          <button type="button" id="btn-download-guide" class="btn btn-secondary">Download Guide (.md)</button>
+          <button type="button" id="btn-download-zip" class="btn btn-primary">Download .zip Bundle</button>
         </div>
       </div>
 
-      <div class="code-container">
-        <pre id="code-preview" class="code-preview">Loading manifest JSON...</pre>
+      <div class="tabs-bar" role="tablist" aria-label="Deliverable Views">
+        <button type="button" role="tab" class="tab-btn is-active" data-tab="manifest" aria-selected="true">Pack Manifest &amp; ZIP Plan</button>
+        <button type="button" role="tab" class="tab-btn" data-tab="guide" aria-selected="false">Buyer Printing Guide</button>
+        <button type="button" role="tab" class="tab-btn" data-tab="etsy" aria-selected="false">Etsy 13-Tag SEO &amp; Copy</button>
+        <button type="button" role="tab" class="tab-btn" data-tab="dpi" aria-selected="false">300 DPI Source Auditor</button>
+      </div>
+
+      <div id="tab-manifest" class="tab-panel is-active" role="tabpanel">
+        <div class="code-container">
+          <pre id="code-preview" class="code-preview">Loading manifest...</pre>
+        </div>
+      </div>
+
+      <div id="tab-guide" class="tab-panel" role="tabpanel">
+        <div class="code-container">
+          <pre id="guide-preview" class="code-preview">Loading buyer printing guide...</pre>
+        </div>
+      </div>
+
+      <div id="tab-etsy" class="tab-panel" role="tabpanel">
+        <div style="margin-bottom: 10px;">
+          <div class="form-label">Optimized Etsy Listing Title (<span id="etsy-title-len">0</span> / 140 chars)</div>
+          <div id="etsy-title-preview" style="font-weight: 700; color: var(--text-main); margin-bottom: 12px;"></div>
+          <div class="form-label">13 Search Ranking Tags (&le; 20 chars each · Click any pill to copy)</div>
+          <div id="etsy-tags-container" class="etsy-tags-grid"></div>
+        </div>
+        <div class="code-container">
+          <pre id="etsy-desc-preview" class="code-preview"></pre>
+        </div>
+      </div>
+
+      <div id="tab-dpi" class="tab-panel" role="tabpanel">
+        <div class="form-grid-2" style="max-width: 720px;">
+          <div class="form-group">
+            <label class="form-label" for="dpi-src-w">Source Pixel Width (px)</label>
+            <input type="number" id="dpi-src-w" class="input-control" value="7200" min="100" max="100000" step="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dpi-src-h">Source Pixel Height (px)</label>
+            <input type="number" id="dpi-src-h" class="input-control" value="10800" min="100" max="100000" step="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dpi-target-w">Target Print Width (inches)</label>
+            <input type="number" id="dpi-target-w" class="input-control" value="24" min="1" max="200" step="0.1">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dpi-target-h">Target Print Height (inches)</label>
+            <input type="number" id="dpi-target-h" class="input-control" value="36" min="1" max="200" step="0.1">
+          </div>
+        </div>
+        <button type="button" id="btn-run-dpi" class="btn btn-primary">Run 300 DPI Audit</button>
+        <div id="dpi-audit-result" class="dpi-result-box status-pass">
+          <div>
+            <div id="dpi-rating-title" style="font-weight:800; font-size:1.05rem;">MUSEUM_GRADE · 300.0 DPI</div>
+            <div id="dpi-rating-desc" class="margin-sub">Museum Archival Quality (300+ DPI) — 7200x10800px at 24"x36"</div>
+          </div>
+          <span id="dpi-rating-badge" class="brand-badge badge-open">PASS</span>
+        </div>
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="faq-section">
-      <h2 style="font-family: 'Syne', sans-serif; font-size: 1.5rem; color: #FFFFFF; margin-bottom: 20px;">Frequently Asked Questions</h2>
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="section-heading">Frequently Asked Questions</h2>
       <div class="faq-grid">
         <div class="faq-card">
           <h3>Why are 5 different ratio files needed?</h3>
-          <p>Different frame standards have different aspect ratios (e.g. an 8x10 frame is 4:5, whereas a 24x36 poster is 2:3). Supplying all 5 ratio files ensures buyers can frame their prints in any store-bought frame without awkward cropping or distortion.</p>
+          <p>Store-bought frames use distinct aspect ratios (8x10 is 4:5 while 24x36 is 2:3). Delivering all 5 ratio families lets buyers print any size without awkward cropping.</p>
         </div>
         <div class="faq-card">
-          <h3>How does Digital Asset Forge handle Etsy's 20MB limit?</h3>
-          <p>High-resolution 300 DPI master files often exceed 20MB in total. Digital Asset Forge automatically calculates file sizes and structures your bundle into compliant multi-part ZIP archives that fit Etsy's 5-file and 20MB per-file limits.</p>
+          <h3>How does this stay under Etsy's 20 MB ZIP cap?</h3>
+          <p>The pack planner bin-packs files using a greedy 18.0 MB per-archive cap into 2 compliant ZIPs (36.1 MB combined), and exports a downloadable ZIP with manifest, guide, and Etsy copy.</p>
         </div>
         <div class="faq-card">
-          <h3>Can I execute this directly from Python or the terminal?</h3>
-          <p>Yes. The repository includes an executable CLI (<code>bin/digital-asset-forge</code>), an Antigravity MCP stdio server, and a high-performance HTTP daemon on port 8118.</p>
+          <h3>Does it run offline via CLI, TUI, and MCP?</h3>
+          <p>Yes. Run <code>digital-asset-forge --help</code>, <code>digital-asset-forge-tui --once</code>, or <code>digital-asset-forge mcp</code> for 6 zero-dependency JSON-RPC 2.0 tools.</p>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Professional Footer -->
   <footer class="app-footer">
-    <p>Engineered by Neal Frazier Tech • NullAI (<a href="https://github.com/1nc0gn30/digital-asset-forge" target="_blank" rel="noopener">@1nc0gn30</a>) • <a href="https://nullai.tech" target="_blank" rel="noopener">NullAI Platform</a></p>
-    <div style="font-size: 0.78rem; margin: 6px 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px;">
-      <span>100% Free &amp; Open Access</span>
-      <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" style="background: #D4AF37; color: #08080B; padding: 3px 10px; border-radius: 6px; font-weight: 700; text-decoration: none;">☕ Buy Us a Coffee</a>
-      <a href="solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK" style="background: #047857; color: #FFFFFF; padding: 3px 10px; border-radius: 6px; font-weight: 700; text-decoration: none;">◎ Solana Tip</a>
-      <code style="font-size: 0.74rem; color: #14F195;">GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK</code>
-    </div>
+    <p>Engineered by Neal Frazier Tech (<a href="https://github.com/1nc0gn30/digital-asset-forge" target="_blank" rel="noopener noreferrer">@1nc0gn30</a>) • <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer">NullAI Platform</a></p>
     <div class="footer-links">
       <a href="/terms.html">Terms of Service</a>
       <a href="/privacy.html">Privacy Policy</a>
-      <a href="/support.html">Seller Support</a>
-      <a href="https://github.com/1nc0gn30/digital-asset-forge" target="_blank" rel="noopener">GitHub</a>
+      <a href="/support.html">Creator Support</a>
+      <a href="https://github.com/1nc0gn30/digital-asset-forge" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </footer>
 
+  <script src="/forge-engine.js"></script>
   <script src="/hero_canvas.js"></script>
-  <script src="/app.js"></script>
-  
-
   <script src="/sovereign_tutorial.js"></script>
-  <script>
-    window.addEventListener("DOMContentLoaded", function() {
-      if (window.createSovereignTutorial) {
-        window.createSovereignTutorial({
-          toolId: "digital-asset-forge",
-          toolName: "Digital Asset Forge",
-          tagline: "Generate game-ready assets, sprites, 3D models, and sound effects!",
-          accentColor: "#F59E0B",
-          steps: [{"icon": "\u2694\ufe0f", "title": "Game Developer Toolkit", "desc": "Quickly create 2D pixel-art character sprites, item icons, and texture patterns for your indie games."}, {"icon": "\ud83c\udfb2", "title": "Procedural Variations", "desc": "Hit randomize to explore hundreds of unique weapon skins, potions, and character armor styles."}, {"icon": "\ud83d\udcc1", "title": "Game Engine Ready", "desc": "Exports cleanly formatted PNG spritesheets and JSON atlas files ready for Godot, Unity, or Phaser."}]
-        });
-      }
-    });
-  </script>
-
+  <script src="/app.js"></script>
 </body>
 </html>

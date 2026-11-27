@@ -1,174 +1,117 @@
 /**
- * Digital Asset Forge - Kinetic Hero Canvas ("The Sovereign Tessellation Matrix")
- * Pure HTML5 Canvas 60fps interactive visualizer with zero external dependencies.
+ * Digital Asset Forge - Nested 5-Ratio Frame Diagram Canvas
+ * Theme-aware (Light & Dark), zero text overlap, reduced-motion safe.
  */
-
 (function () {
+  "use strict";
+
   const canvas = document.getElementById("hero-canvas");
   if (!canvas) return;
-
   const ctx = canvas.getContext("2d");
-  let width, height;
-  let mouse = { x: -1000, y: -1000, active: false };
+  if (!ctx) return;
 
-  // Aspect ratio geometries to render
+  let width = 400;
+  let height = 240;
+
   const FRAMES = [
-    { id: "2:3", ratio: 2 / 3, color: "#FFDF70", strokeWidth: 2, scale: 0.92, label: "2:3 Ratio (24x36\")" },
-    { id: "3:4", ratio: 3 / 4, color: "#38BDF8", strokeWidth: 1.8, scale: 0.82, label: "3:4 Ratio (18x24\")" },
-    { id: "4:5", ratio: 4 / 5, color: "#10B981", strokeWidth: 1.6, scale: 0.72, label: "4:5 Ratio (16x20\")" },
-    { id: "11:14", ratio: 11 / 14, color: "#F59E0B", strokeWidth: 1.4, scale: 0.62, label: "11:14 Ratio (11x14\")" },
-    { id: "ISO", ratio: 1 / 1.414, color: "#A855F7", strokeWidth: 1.2, scale: 0.52, label: "ISO A1-A5" },
+    { id: "2:3", ratio: 2 / 3, scale: 0.86, dark: "#F5D061", light: "#7A5808" },
+    { id: "3:4", ratio: 3 / 4, scale: 0.74, dark: "#38BDF8", light: "#0369A1" },
+    { id: "4:5", ratio: 4 / 5, scale: 0.62, dark: "#34D399", light: "#047857" },
+    { id: "11:14", ratio: 11 / 14, scale: 0.50, dark: "#FBBF24", light: "#92400E" },
+    { id: "ISO", ratio: 1 / 1.4142, scale: 0.38, dark: "#C084FC", light: "#6D28D9" }
   ];
-
-  // Floating pixel particles
-  const PARTICLES = [];
-  const PARTICLE_COUNT = 24;
 
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
-    width = canvas.width = rect.width;
-    height = canvas.height = Math.max(180, rect.height || 300);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = Math.max(260, Math.round(rect.width));
+    height = Math.max(180, Math.round(rect.height || 240));
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  for (let i = 0; i < PARTICLE_COUNT; i++) {
-    PARTICLES.push({
-      x: Math.random(),
-      y: Math.random(),
-      size: 1.5 + Math.random() * 2,
-      vx: (Math.random() - 0.5) * 0.001,
-      vy: (Math.random() - 0.5) * 0.001,
-      color: Math.random() > 0.5 ? "#FFDF70" : "#38BDF8"
-    });
+  function isLightTheme() {
+    return document.documentElement.getAttribute("data-theme") === "light";
   }
 
   function draw() {
+    const light = isLightTheme();
     ctx.clearRect(0, 0, width, height);
 
-    const time = performance.now() * 0.001;
-    const centerX = width < 600 ? width * 0.5 : width * 0.65; // Center on mobile; right side on desktop
-    const centerY = height * 0.5;
-    const baseH = Math.min(height * 0.75, 240);
+    ctx.fillStyle = light ? "#F5F2EA" : "#0B0F18";
+    ctx.fillRect(0, 0, width, height);
 
-    // Subtle background grid
-    ctx.save();
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.03)";
+    // Subtle calibration grid
+    ctx.strokeStyle = light ? "rgba(15, 23, 42, 0.06)" : "rgba(248, 250, 252, 0.05)";
     ctx.lineWidth = 1;
-    const gridSize = 40;
-    for (let x = 0; x < width; x += gridSize) {
+    for (let x = 24; x < width; x += 28) {
       ctx.beginPath();
       ctx.moveTo(x, 0);
       ctx.lineTo(x, height);
       ctx.stroke();
     }
-    for (let y = 0; y < height; y += gridSize) {
+    for (let y = 24; y < height; y += 28) {
       ctx.beginPath();
       ctx.moveTo(0, y);
       ctx.lineTo(width, y);
       ctx.stroke();
     }
-    ctx.restore();
 
-    // Floating particles
-    ctx.save();
-    for (let p of PARTICLES) {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0) p.x = 1;
-      if (p.x > 1) p.x = 0;
-      if (p.y < 0) p.y = 1;
-      if (p.y > 1) p.y = 0;
-
-      ctx.fillStyle = p.color;
-      ctx.globalAlpha = 0.35;
-      ctx.beginPath();
-      ctx.arc(p.x * width, p.y * height, p.size, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-
-    // Draw Nested Aspect Ratio Frames
-    ctx.save();
-    ctx.translate(centerX, centerY);
-
-    // Mouse tilt interaction
-    if (mouse.active) {
-      const tiltX = (mouse.x - centerX) * 0.0003;
-      const tiltY = (mouse.y - centerY) * 0.0003;
-      ctx.rotate(tiltX);
-    }
+    // Left zone: nested frames; Right zone: crisp non-overlapping legend
+    const showLegendRight = width >= 340;
+    const centerX = showLegendRight ? width * 0.36 : width * 0.5;
+    const centerY = height * 0.5;
+    const baseH = Math.min(height * 0.84, 196);
 
     for (let i = 0; i < FRAMES.length; i++) {
       const f = FRAMES[i];
+      const col = light ? f.light : f.dark;
       const h = baseH * f.scale;
       const w = h * f.ratio;
-      const x = -w / 2;
-      const y = -h / 2;
+      const x = centerX - w / 2;
+      const y = centerY - h / 2;
 
-      const pulse = Math.sin(time * 2 + i * 0.8) * 2;
-
-      ctx.save();
-      ctx.strokeStyle = f.color;
-      ctx.lineWidth = f.strokeWidth;
-      ctx.shadowColor = f.color;
-      ctx.shadowBlur = 8;
-      ctx.globalAlpha = 0.85;
-
-      // Rounded rectangle frame
-      ctx.beginPath();
-      ctx.roundRect(x - pulse * 0.5, y - pulse * 0.5, w + pulse, h + pulse, 4);
-      ctx.stroke();
-
-      // Corner crop tick marks
-      const tick = 8;
-      ctx.lineWidth = 2;
-      // Top-Left
-      ctx.beginPath();
-      ctx.moveTo(x - 4, y + tick);
-      ctx.lineTo(x - 4, y - 4);
-      ctx.lineTo(x + tick, y - 4);
-      ctx.stroke();
-      // Bottom-Right
-      ctx.beginPath();
-      ctx.moveTo(x + w + 4, y + h - tick);
-      ctx.lineTo(x + w + 4, y + h + 4);
-      ctx.lineTo(x + w - tick, y + h + 4);
-      ctx.stroke();
-
-      // Micro Label
-      ctx.font = "9px 'Space Grotesk', sans-serif";
-      ctx.fillStyle = f.color;
-      ctx.fillText(f.id, x + 6, y + 14);
-
-      ctx.restore();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = i === 0 ? 2 : 1.5;
+      ctx.strokeRect(x, y, w, h);
     }
 
-    // Central 300 DPI Crosshair
-    ctx.strokeStyle = "#FFDF70";
-    ctx.lineWidth = 1;
-    ctx.setLineDash([2, 4]);
+    // Center 300 DPI crosshair
+    ctx.save();
+    ctx.strokeStyle = light ? "rgba(122, 88, 8, 0.45)" : "rgba(245, 208, 97, 0.5)";
+    ctx.setLineDash([3, 3]);
     ctx.beginPath();
-    ctx.moveTo(-baseH * 0.4, 0);
-    ctx.lineTo(baseH * 0.4, 0);
-    ctx.moveTo(0, -baseH * 0.4);
-    ctx.lineTo(0, baseH * 0.4);
+    ctx.moveTo(centerX - 24, centerY);
+    ctx.lineTo(centerX + 24, centerY);
+    ctx.moveTo(centerX, centerY - 24);
+    ctx.lineTo(centerX, centerY + 24);
     ctx.stroke();
-
     ctx.restore();
 
-    requestAnimationFrame(draw);
+    if (showLegendRight) {
+      const legendX = width * 0.62;
+      let legendY = Math.max(36, (height - FRAMES.length * 30) / 2 + 14);
+      ctx.font = '700 11px "JetBrains Mono", ui-monospace, monospace';
+      ctx.textAlign = "left";
+      for (let i = 0; i < FRAMES.length; i++) {
+        const f = FRAMES[i];
+        const col = light ? f.light : f.dark;
+        ctx.fillStyle = col;
+        ctx.fillRect(legendX, legendY - 9, 10, 10);
+        ctx.fillStyle = light ? "#0F172A" : "#F8FAFC";
+        ctx.fillText(`${f.id} Ratio · 300 DPI`, legendX + 16, legendY);
+        legendY += 30;
+      }
+    }
   }
 
-  window.addEventListener("resize", resize);
-  canvas.addEventListener("mousemove", (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - rect.left;
-    mouse.y = e.clientY - rect.top;
-    mouse.active = true;
-  });
-  canvas.addEventListener("mouseleave", () => {
-    mouse.active = false;
+  window.addEventListener("resize", () => {
+    resize();
+    draw();
   });
 
+  window.addEventListener("daf-theme-change", draw);
   resize();
   draw();
 })();
