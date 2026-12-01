@@ -1,12 +1,12 @@
 /**
- * Digital Asset Forge - Deterministic 300 DPI Wall-Art & Etsy Pack Engine (v2.6.0)
+ * Digital Asset Forge - Deterministic 300 DPI Wall-Art & Etsy Pack Engine (v2.7.0)
  * 100% aligned with src/digital_asset_forge/ Python backend.
  * Runs in both Browser (window.DigitalAssetForgeEngine) and Node.js (CommonJS).
  */
 (function (root) {
   "use strict";
 
-  const VERSION = "2.6.0";
+  const VERSION = "2.7.0";
 
   const RATIO_FAMILIES = {
     "2x3": {
@@ -454,6 +454,65 @@
     return out;
   }
 
+  const ISO_INCHES = {
+    A1: [23.39, 33.11],
+    A2: [16.54, 23.39],
+    A3: [11.69, 16.54],
+    A4: [8.27, 11.69],
+    A5: [5.83, 8.27]
+  };
+
+  function parsePrintSize(size) {
+    const s = String(size || '').trim();
+    if (ISO_INCHES[s]) return ISO_INCHES[s].slice();
+    const m = /^([\d.]+)"x([\d.]+)"$/.exec(s);
+    if (!m) return null;
+    const w = parseFloat(m[1]);
+    const h = parseFloat(m[2]);
+    if (!(w > 0) || !(h > 0)) return null;
+    return [w, h];
+  }
+
+  function ratePrintDpi(dpi) {
+    if (dpi >= 300) return { rating: 'MUSEUM_GRADE', status: 'pass' };
+    if (dpi >= 240) return { rating: 'COMMERCIAL_EXCELLENT', status: 'pass' };
+    if (dpi >= 150) return { rating: 'ACCEPTABLE', status: 'warning' };
+    return { rating: 'DEFICIENT', status: 'fail' };
+  }
+
+  function auditPrintSizeMatrix(pixelW, pixelH) {
+    const pw = Number(pixelW);
+    const ph = Number(pixelH);
+    if (!Number.isFinite(pw) || !Number.isFinite(ph) || pw <= 0 || ph <= 0) {
+      return { isValid: false, error: 'auditPrintSizeMatrix requires positive pixel dimensions' };
+    }
+    const rows = [];
+    for (const key of Object.keys(RATIO_FAMILIES)) {
+      const fam = RATIO_FAMILIES[key];
+      for (const size of fam.sizesInches || []) {
+        const dims = parsePrintSize(size);
+        if (!dims) continue;
+        const dpi = Math.min(pw / dims[0], ph / dims[1]);
+        const band = ratePrintDpi(dpi);
+        rows.push({
+          family: fam.shortCode,
+          size: String(size),
+          dpi: round1(dpi),
+          rating: band.rating,
+          status: band.status,
+          pass300: dpi >= 300
+        });
+      }
+    }
+    return {
+      isValid: true,
+      source: { pixelW: pw, pixelH: ph },
+      total: rows.length,
+      pass300: rows.filter((r) => r.pass300).length,
+      rows
+    };
+  }
+
   const api = {
     VERSION,
     RATIO_FAMILIES,
@@ -466,6 +525,7 @@
     generatePrintingGuide,
     generateEtsyListing,
     validateDpiQuality,
+    auditPrintSizeMatrix,
     buildStoredZipBytes
   };
 

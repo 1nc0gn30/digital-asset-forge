@@ -816,6 +816,52 @@
   const runDpiBtn = document.getElementById("btn-run-dpi");
   if (runDpiBtn) runDpiBtn.addEventListener("click", runDpiAudit);
 
+  function runPrintMatrix() {
+    const pw = parseInt(dpiSrcW && dpiSrcW.value, 10) || 7200;
+    const ph = parseInt(dpiSrcH && dpiSrcH.value, 10) || 10800;
+    const host = document.getElementById("dpi-matrix-result");
+    if (!host) return;
+    while (host.firstChild) host.removeChild(host.firstChild);
+    const out = Engine.auditPrintSizeMatrix(pw, ph);
+    if (!out.isValid) {
+      showToast("Print matrix rejected: " + out.error);
+      return;
+    }
+    const table = document.createElement("table");
+    table.className = "manifest-table";
+    table.setAttribute("aria-label", "Print size DPI matrix");
+    const head = document.createElement("thead");
+    const hr = document.createElement("tr");
+    ["Family", "Size", "Effective DPI", "Rating", "300 DPI"].forEach((h) => {
+      const th = document.createElement("th");
+      th.textContent = h;
+      hr.appendChild(th);
+    });
+    head.appendChild(hr);
+    table.appendChild(head);
+    const body = document.createElement("tbody");
+    out.rows.forEach((r) => {
+      const tr = document.createElement("tr");
+      [[r.family, null], [r.size, null], [String(r.dpi), null], [r.rating, null], [r.pass300 ? "PASS" : "—", r.pass300 ? "status-pass" : null]].forEach(([text, cls]) => {
+        const td = document.createElement("td");
+        td.textContent = text;
+        if (cls) td.className = cls;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    const summary = document.createElement("p");
+    summary.className = "margin-sub";
+    summary.textContent = `${out.pass300} of ${out.total} catalog sizes print at 300+ DPI from ${pw}x${ph}px.`;
+    host.appendChild(summary);
+    host.appendChild(table);
+    showToast(`Print matrix: ${out.pass300}/${out.total} sizes at 300 DPI`);
+  }
+
+  const runMatrixBtn = document.getElementById("btn-run-matrix");
+  if (runMatrixBtn) runMatrixBtn.addEventListener("click", runPrintMatrix);
+
   // Accurate 300 DPI Wall-Art Pack Quickstart Modal
   const tutorialHandle = window.createSovereignTutorial
     ? window.createSovereignTutorial({

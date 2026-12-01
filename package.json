@@ -1,6 +1,6 @@
 {
   "name": "digital-asset-forge",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "High-Res 300 DPI multi-ratio wall art pack generator (2:3, 3:4, 4:5, 11:14, ISO) for Etsy & Shopify digital downloads with 20MB multi-zip splitting and Antigravity MCP suite.",
   "main": "public/app.js",
   "scripts": {

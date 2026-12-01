@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 const Engine = require('../public/forge-engine.js');
 
 test('5-ratio 300 DPI matrix and greedy 18MB ZIP bin-packing match backend', () => {
-  assert.equal(Engine.VERSION, '2.6.0');
+  assert.equal(Engine.VERSION, '2.7.0');
   const manifest = Engine.generateManifest('Celestial Obsidian Horizon', '1nc0gn30');
   assert.equal(manifest.total_files, 6);
   assert.equal(manifest.files.length, 5);

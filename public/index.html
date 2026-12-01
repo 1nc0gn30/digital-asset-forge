@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital Asset Forge v2.6.0 — 300 DPI Wall Art Pack Generator</title>
+  <title>Digital Asset Forge v2.7.0 — 300 DPI Wall Art Pack Generator</title>
   <meta name="description" content="Generate 300 DPI multi-ratio wall art packs (2:3, 3:4, 4:5, 11:14, ISO), downloadable ZIP bundles under Etsy's 20MB limit, buyer printing guides, and 13-tag Etsy SEO copy locally in your browser.">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon.png">
@@ -11,7 +11,7 @@
   <link rel="canonical" href="https://digital-asset-forge.nullai.tech/">
 
   <!-- Social & OpenGraph Meta Tags -->
-  <meta property="og:title" content="Digital Asset Forge v2.6.0 — 300 DPI Wall Art Pack Generator">
+  <meta property="og:title" content="Digital Asset Forge v2.7.0 — 300 DPI Wall Art Pack Generator">
   <meta property="og:description" content="5-ratio 300 DPI wall art synthesizer, Etsy <=20MB ZIP packer, buyer printing guide builder, and 13-tag Etsy SEO copywriter.">
   <meta property="og:url" content="https://digital-asset-forge.nullai.tech/">
   <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="Digital Asset Forge v2.6.0 — Multi-Ratio Wall Art Pack Generator">
+  <meta name="twitter:title" content="Digital Asset Forge v2.7.0 — Multi-Ratio Wall Art Pack Generator">
   <meta name="twitter:description" content="Automate 2:3, 3:4, 4:5, 11:14, and ISO 300 DPI packs, printing guides, and Etsy <=20MB ZIP bundles.">
   <meta name="twitter:image" content="https://digital-asset-forge.nullai.tech/assets/banner.png">
 
@@ -47,7 +47,7 @@
       {
         "@type": ["WebApplication", "SoftwareApplication"],
         "name": "Digital Asset Forge",
-        "softwareVersion": "2.6.0",
+        "softwareVersion": "2.7.0",
         "url": "https://digital-asset-forge.nullai.tech/",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web, Linux, macOS, Windows, ZothOS",
@@ -115,7 +115,7 @@
       <div class="brand-group">
         <img src="/assets/icon.png" alt="Digital Asset Forge Logo" width="32" height="32" class="brand-logo">
         <span class="brand-title">Digital Asset Forge</span>
-        <span class="brand-version">v2.6.0</span>
+        <span class="brand-version">v2.7.0</span>
         <span id="licenseBadge" class="brand-badge badge-open">100% OPEN ACCESS</span>
         <span id="daemonBadge" class="brand-badge badge-daemon">PROBING :8118...</span>
       </div>
@@ -326,6 +326,8 @@
           </div>
         </div>
         <button type="button" id="btn-run-dpi" class="btn btn-primary">Run 300 DPI Audit</button>
+        <button type="button" id="btn-run-matrix" class="btn btn-secondary" title="Audit this source file against all 25 catalog print sizes">Audit All 25 Print Sizes</button>
+        <div id="dpi-matrix-result" class="manifest-table-wrapper" style="margin-top:12px;"></div>
         <div id="dpi-audit-result" class="dpi-result-box status-pass">
           <div>
             <div id="dpi-rating-title" style="font-weight:800; font-size:1.05rem;">MUSEUM_GRADE · 300.0 DPI</div>

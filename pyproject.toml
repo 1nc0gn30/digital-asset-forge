@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "digital-asset-forge"
-version = "2.6.0"
+version = "2.7.0"
 description = "High-Res 300 DPI Multi-Ratio Wall Art Pack Generator for Etsy & Shopify Digital Downloads"
 authors = [{ name = "Neal Frazier Tech (@1nc0gn30)", email = "ops@nullai.tech" }]
 license = { text = "MIT" }

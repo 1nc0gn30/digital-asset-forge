@@ -1,6 +1,6 @@
 """
 verify_ui.py
-Automated Headless Playwright Verification Harness for Digital Asset Forge v2.6.0
+Automated Headless Playwright Verification Harness for Digital Asset Forge v2.7.0
 Triple-Viewport Responsiveness, Zero Console Errors, Zero Horizontal Overflow,
 and 100% Open-Access Verification.
 """

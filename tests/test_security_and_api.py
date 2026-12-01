@@ -1,4 +1,4 @@
-"""Comprehensive HTTP Security, API, In-Memory ZIP, MCP, CLI & TUI Tests for Digital Asset Forge v2.6.0."""
+"""Comprehensive HTTP Security, API, In-Memory ZIP, MCP, CLI & TUI Tests for Digital Asset Forge v2.7.0."""
 
 import http.client
 import io

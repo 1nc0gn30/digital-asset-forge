@@ -9,7 +9,7 @@ High-resolution 300 DPI multi-ratio wall art pack generator, Etsy <=20 MB multi-
 - **Repository**: `https://github.com/1nc0gn30/digital-asset-forge`
 - **Zoth Studio v2 Dossier**: `https://zoth.nullai.tech/tools/digital-asset-forge`
 - **Local Workstation**: `http://127.0.0.1:8118`
-- **Version**: `2.6.0`
+- **Version**: `2.7.0`
 - **Author**: Neal Frazier Tech (`@1nc0gn30`) • NullAI Platform (`https://nullai.tech`)
 - **License**: MIT (100% free and open-access; zero paywalls)
 
@@ -62,7 +62,7 @@ All endpoints enforce a strict loopback `Host` allowlist (`127.0.0.1`, `localhos
 
 | Method | Path | Description |
 | :--- | :--- | :--- |
-| `GET` / `HEAD` | `/health`, `/api/health` | Service health status, version (`2.6.0`), active port, and uptime |
+| `GET` / `HEAD` | `/health`, `/api/health` | Service health status, version (`2.7.0`), active port, and uptime |
 | `GET` / `HEAD` | `/api/stats` | Thread-safe session telemetry counters and uptime |
 | `GET` / `HEAD` | `/api/ratios` | Full 5-family 300 DPI ratio specification table |
 | `POST` | `/api/generate_pack` | Generate multi-ratio pack manifest and 20 MB ZIP split (`artwork_title`, `artist_name`) |
